@@ -1,6 +1,37 @@
+# dvsim/: the vine simulator with movable boxes
+
+`dvsim` is the PyTorch simulator everything else runs on. The vine is a chain of rigid segments that
+grows at the tip. Movable boxes are extra rigid bodies with mass and rotational inertia. Every time
+step solves one quadratic program (QP) over all body velocities. A batch of independent worlds (for
+example, the hundreds of edges a planner expands at once) is stepped together, on the CPU or the GPU.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `vine.py` | The vine. `VineParams`, the state layout (`[x, y, theta]` per segment, up to `max_bodies`), growth (`extend`), the constraint functions (joints, growth, signed distance to walls), the bending torque for each `stiffness_mode`, and `forward_batched_part`, which evaluates all of these and their Jacobians. |
+| `dynamic_vine.py` | The boxes and the step. Gap functions for vine-box, box-wall and box-box contact on oriented boxes, assembly of the full QP (`dynamic_solve`), and `step()`, **the single entry point**: grow, linearize, solve, integrate. |
+| `solver.py` | The QP backend switch. `BACKEND = "DIFFCP"`: cvxpylayers + Clarabel on the CPU, differentiable, one element at a time. `"TORCH_IPM"`: `batched_qp.py`. `qpth`: if it is installed. |
+| `batched_qp.py` | The whole batch's QP in plain torch: the friction cone is linearized, far contact rows are dropped, equalities are eliminated by LU, and a Mehrotra interior point method does the solve. It can be recorded as a CUDA graph. This is the default on a GPU. |
+| `si.py` | Conversion between SI units and the internal non-dimensional units, which keep the QP well conditioned. |
+| `wrinkle.py` | The `'wrinkle'` bending model. An inflated tube bends like a linear beam only up to a small angle, and past it the moment saturates, which is what makes a real vine kink. |
+| `spam.py` | The `'spam'` bending model. A constant actuator moment per joint from an sPAM design, using the surrogate in `legacy/sPAM/`. |
+| `sqrtm.py` | A differentiable matrix square root, used to write the QP for cvxpylayers. |
+| `demos/` | `render_demos.py` (gifs of pushing, box-wall, box-box, spin and sPAM curl) and `render_batched.py` (64 vines in one batched solve). |
+
+Bending (`params.stiffness_mode`): `linear` is a passive vine, `curvature` is a spring toward a commanded
+curvature, `wrinkle` is the same with the saturating wrinkling moment, and `spam` is a spring plus a constant
+actuator moment. Growth is either a hard constraint (the tip lengthens at exactly `grow_rate`) or a force
+with a stall limit (`grow_force`).
+
+Most code does not call `step()` directly. It uses `xnew_rrt/scene.py`'s `Sim` wrapper, which builds the
+params from a `SimConfig` / checkpoint and runs batched rollouts.
+
+---
+
 # How the `dvsim` solver works, and where sPAM fits in
 
-This explains what one simulation step computes, why it is a quadratic program (QP), how that
+The rest of this file explains what one simulation step computes, why it is a QP, how that
 relates to SQP, how the QP is actually solved, and why the sPAM actuator model is awkward for
 it. File and function names refer to this folder.
 

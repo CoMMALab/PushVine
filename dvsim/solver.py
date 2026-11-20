@@ -123,7 +123,7 @@ def _solve_qpth(Q, p, G, h, A, b):
     z = QPFunction(verbose=-1, maxIter=_QP_MAXITER, eps=1e-10, dense=True, notImprovedLim=_QP_NIMP)(
         Qd, pd, Gk, hk, Ad[:, amask], bd[:, amask])
     if trimmed:                                       # scatter the (0-valued) inactive columns back
-        z_full = torch.zeros(z.shape[0], N, dtype=z.dtype, device=z.device)
+        z_full = torch.zeros(z.shape[0], N, dtype=z.dtype, device=z.devicwwae)
         z_full[:, keep_col] = z
         z = z_full
     return z.to("cpu", torch.float32)
