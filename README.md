@@ -1,4 +1,4 @@
-# vine-push: Planning for Soft Growing Robots that Push Movable Objects
+# Dynamic-Vine: Planning for Soft Growing Robots that Push Movable Objects
 
 Vine robots are inflatable soft robots that grow from the tip and can touch their environment safely. This
 repo extends the ActVine simulator and planner so that the
@@ -9,6 +9,13 @@ have any. The pushing work uses DiffVine's velocity/impulse contact formulation 
 QP over body velocities, with the mass matrix as the quadratic term. Movable boxes are extra rows and columns
 of that QP, so their mass and inertia enter the dynamics directly. A whole batch of vines is stepped together
 on the GPU, which lets the kinodynamic planners simulate hundreds of tree edges at once.
+
+<p align="center">
+  <img src="docs/puzzle_5c.gif" alt="Hierarchical planner solving block puzzle 5c in six pushes" width="600">
+  <br>
+  <sub><em>The hierarchical planner (<code>xnew_rrt/block_puzzle.py</code>) solving puzzle 5c, the largest maze.</em></sub>
+</p>
+
 
 ## Repository layout
 
@@ -23,6 +30,7 @@ Each folder has its own README that explains its files and how to run them. Run 
 | [`video/`](video/README.md) | Vine and box tracking from overhead videos, which produces the data the simulator is fitted to. |
 | [`legacy/`](legacy/README.md) | The parts of master's code still in use: the JAX PBD simulator, its pygame renderer, the `.txt` env loader, and the torch sPAM actuator surrogate used by `dvsim/spam.py`. |
 | [`paper_data/`](paper_data/README.md) | The run data, figures, tables and videos behind the paper. |
+| `docs/` | Media for this README (`puzzle_5c.gif`, made from `paper_data/videos/sim_5c_s000.mp4`). |
 
 Other files: [`README.md`](README.md) holds the full design notes, results and known problems.
 [`real_measurements.md`](real_measurements.md) records the measured box, brick and vine sizes the envs use.

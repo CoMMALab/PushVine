@@ -2,6 +2,7 @@
 __pycache__/
 dvsim/demos/_frames/
 *.gif
+!docs/*.gif
 out/
 .pytest_cache/
 
