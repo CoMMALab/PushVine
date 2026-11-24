@@ -1,7 +1,7 @@
 # Dynamic-Vine: Planning for Soft Growing Robots that Push Movable Objects
 
-Vine robots are inflatable soft robots that grow from the tip and can touch their environment safely. This
-repo extends the ActVine simulator and planner so that the
+Vine robots are inflatable soft robots that grow from the tip and robustly interact with dynamic enviornments. This
+repository extends the ActVine simulator and planner so that the
 vine can **push movable objects** (blocks) to a goal.
 
 ActVine's simulator uses Position Based Dynamics, which has no notion of mass, so a pushed block could not
@@ -24,7 +24,7 @@ Each folder has its own README that explains its files and how to run them. Run 
 | Folder | What it is |
 |---|---|
 | [`dvsim/`](dvsim/README.md) | The torch vine simulator with movable boxes. Each step is one QP, solved on the CPU (cvxpylayers + Clarabel, differentiable) or batched on the GPU (`batched_qp.py`, an interior point method; the default when there is a GPU). The README also explains the solver in depth. |
-| [`xnew_rrt/`](xnew_rrt/README.md) | Everything built on `dvsim`: the scene and sim wrapper, the batched kinodynamic planners, the env runner, the block-puzzle planner, simulator fitting, benchmarks, and paper figures. |
+| [`xnew_rrt/`](xnew_rrt/README.md) | Builds on 'dvsim' to impelment the follwoing: the scene and sim wrapper, the batched kinodynamic planners, the env runner, the block-puzzle planner, simulator fitting, benchmarks, and paper figures. |
 | [`envs/`](envs/README.md) | The planning problems (`envs/<name>.json`), the scripts that write them, pictures in `envs/vis/`, and the old `.txt` envs in `envs/archive/`. |
 | [`checkpoints/`](checkpoints/README.md) | Fitted simulators. One JSON of physical parameters each (stiffness, damping, friction, ...), with its parent, its training data and its scores. |
 | [`video/`](video/README.md) | Vine and box tracking from overhead videos, which produces the data the simulator is fitted to. |
@@ -32,7 +32,7 @@ Each folder has its own README that explains its files and how to run them. Run 
 | [`paper_data/`](paper_data/README.md) | The run data, figures, tables and videos behind the paper. |
 | `docs/` | Media for this README (`puzzle_5c.gif`, made from `paper_data/videos/sim_5c_s000.mp4`). |
 
-Other files: [`README.md`](README.md) holds the full design notes, results and known problems.
+Other files: 
 [`real_measurements.md`](real_measurements.md) records the measured box, brick and vine sizes the envs use.
 `environment.yml` is the conda environment.
 
