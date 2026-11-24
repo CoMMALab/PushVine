@@ -51,10 +51,12 @@ base_pbd_brick           PBD fit + the 15 brick demos
 
 ## Making one
 
+The reference `.npz` files come from tracking real videos; see [../video/README.md](../video/README.md).
+
 ```bash
 python xnew_rrt/checkpoint.py base                      # base_pbd_brick.json from run_envs.DEFAULT_SIM
 python xnew_rrt/fit_sim.py fit --ref xnew_rrt/data/contact_train.npz --init checkpoints/base_pbd_brick.json \
     --name contact_from_base --max-bodies 60 --population 24 --generations 6
 python xnew_rrt/fit_sim.py eval checkpoints/base_pbd_brick.json checkpoints/contact_from_base.json \
-    --ref xnew_rrt/data/{contact_val,long}.npz --table out/fit_sim/compare.md
+    --ref xnew_rrt/data/{contact_val,long,contact_train,video_ref}.npz --table out/fit_sim/compare.md
 ```

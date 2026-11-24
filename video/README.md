@@ -56,15 +56,20 @@ python video/calibrate.py check video/trials/push01.json      # walls projected 
 python video/track.py video/trials/push01.json                # -> out/video/push01/
 python video/to_reference.py out/video/push01 --out xnew_rrt/data/my_ref.npz
 
-# the paper's contact data
-python video/trials/make_contact_trials.py --growth
-for t in video/trials/{vine_block,block_block,block_wall}_*.json; do python video/track.py $t; done
+# the paper's contact data (about 15 s of tracking per video on the CPU)
+python video/trials/make_contact_trials.py --growth      # contact trials + manifest
+python video/trials/make_contact_trials.py --long        # long trials
+for t in video/trials/{vine_block,block_block,block_wall,long}_*.json; do python video/track.py $t; done
+python video/to_reference.py out/video/<train runs> --min-box-score 0.4 --out xnew_rrt/data/contact_train.npz
+python video/to_reference.py out/video/long_?? --min-box-score 0.4 --out xnew_rrt/data/long.npz
 
 # pipeline self-test
 python video/synthetic.py make  --out out/video_synth
 python video/track.py out/video_synth/trial.json --out out/video_synth/track
 python video/synthetic.py check out/video_synth
 ```
+
+Then fit a checkpoint to the references; see [../checkpoints/README.md](../checkpoints/README.md).
 
 Before you record, read the "Things to know before recording" list under Video tracking in the top-level
 `README.md`. In short: avoid dead-center pushes, keep the camera still, and keep hands and shadows away

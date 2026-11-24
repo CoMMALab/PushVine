@@ -27,6 +27,27 @@ with a stall limit (`grow_force`).
 Most code does not call `step()` directly. It uses `xnew_rrt/scene.py`'s `Sim` wrapper, which builds the
 params from a `SimConfig` / checkpoint and runs batched rollouts.
 
+## Usage
+
+Run from the repo root. Everything is headless and writes files, so it works over SSH.
+
+```bash
+python dvsim/demos/render_demos.py       # pushing / box-wall / box-box / spin / sPAM curl gifs, next to the script
+python dvsim/demos/render_batched.py     # 64 vines in one batched solve
+```
+
+To simulate a rollout from a list of controls, or replay a plan, use `xnew_rrt/rollout.py` (see
+[../xnew_rrt/README.md](../xnew_rrt/README.md)).
+
+## Troubleshooting
+
+If the QP becomes infeasible when the vine is fully blocked under the hard growth constraint
+(`--grow-force 0`), this is expected. `step()` freezes that batch element and the planner drops the edge. Use
+a force-limited growth (`--grow-force 20`) to let the vine stall instead.
+
+The cached QP layer in `solver.py` is a module global. If you change the scene inside one Python process
+on the CPU (DIFFCP) path, reset it (`solver.cvxpylayer = None`).
+
 ---
 
 # How the `dvsim` solver works, and where sPAM fits in
