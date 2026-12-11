@@ -11,6 +11,12 @@ of that QP, so their mass and inertia enter the dynamics directly. A whole batch
 on the GPU, which lets the kinodynamic planners simulate hundreds of tree edges at once.
 
 <p align="center">
+  <img src="docs/multipush_3ab.gif" alt="Batched kinodynamic planner solving envs 3a and 3b with several pushes" width="800">
+  <br>
+  <sub><em>The batched kinodynamic planner (<code>xnew_rrt/run_envs.py</code>) solving envs 3a and 3b, where the vine retracts and regrows between pushes (sped up 5× and 2×).</em></sub>
+</p>
+
+<p align="center">
   <img src="docs/puzzle_5c.gif" alt="Hierarchical planner solving block puzzle 5c in six pushes" width="600">
   <br>
   <sub><em>The hierarchical planner (<code>xnew_rrt/block_puzzle.py</code>) solving puzzle 5c, the largest maze.</em></sub>
@@ -30,7 +36,7 @@ Each folder has its own README that explains its files and how to run them. Run 
 | [`video/`](video/README.md) | Vine and box tracking from overhead videos, which produces the data the simulator is fitted to. |
 | [`legacy/`](legacy/README.md) | The parts of master's code still in use: the JAX PBD simulator, its pygame renderer, the `.txt` env loader, and the torch sPAM actuator surrogate used by `dvsim/spam.py`. |
 | [`paper_data/`](paper_data/README.md) | The run data, figures, tables and videos behind the paper. |
-| `docs/` | Media for this README (`puzzle_5c.gif`, made from `paper_data/videos/sim_5c_s000.mp4`). |
+| `docs/` | Media for this README (`multipush_3ab.gif`, made from `out/paper_videos/3.mp4`; `puzzle_5c.gif`, made from `paper_data/videos/sim_5c_s000.mp4`). |
 
 Other files: 
 [`real_measurements.md`](real_measurements.md) records the measured box, brick and vine sizes the envs use.
