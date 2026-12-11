@@ -57,10 +57,9 @@ cp out/videos_spin8_s000/5c_a15.solution.mp4 $D/videos/sim_5c_s000.mp4
 cp out/videos_final/videos/3b.solution.mp4 $D/videos/sim_3b_s000.mp4    # GPU rerun: the CPU replay misses
 cp out/videos_mu03/3a_s000/solution.mp4 $D/videos/sim_3a_s000.mp4
 cp out/videos_mu03/1c_s000/solution.mp4 $D/videos/sim_1c_s000.mp4
-# 2b: every seed, re-planned from its own states (the replays miss the goal; out/paper_videos/record_2b.sh)
-for f in out/paper_videos/2b_options/2b_s*.mp4; do
-    cp $f $D/videos/sim_2b_replan_s0$(basename $f .mp4 | cut -c5-).mp4
-done
+# 2b re-planned from a seed's own states (the replays miss the goal; out/paper_videos/record_2b.sh): only the two
+# the paper uses, seed 16 (supplement video 2) and seed 17 (overview panel)
+for s in 16 17; do cp out/paper_videos/2b_options/2b_s$s.mp4 $D/videos/sim_2b_replan_s0$s.mp4; done
 # 5b: straight pushes only (paper_figs.py puzzle --straight), and the live run of it, one clip per push
 cp out/straight_5b/videos/5b.solution.mp4 $D/videos/sim_5b_straight.mp4
 for k in 1 2 3; do cp video/puzzle/demo_5b_push$k.mov $D/videos/real_demo_5b_push$k.mov; done
@@ -145,7 +144,10 @@ cp out/paper_figs/robustness/2a_funnel.md $D/tables/robustness_2a.md
 
 # ---------------------------------------------------------------- Supplement videos (xnew_rrt/paper_videos.py)
 for v in 1 2 3 4 5 val_contact val_multi val_wall; do cp out/paper_videos/$v.mp4 $D/videos/supplement_$v.mp4; done
-for f in out/paper_videos/data/*.json; do cp $f $D/json/supplement_$(basename $f); done
+for f in out/paper_videos/data/*.json; do
+    case $(basename $f) in 2b_plan_s16.json|2b_plan_s17.json) ;; 2b_plan*) continue ;; esac   # unused 2b re-plans
+    cp $f $D/json/supplement_$(basename $f)
+done
 cp video/robosoft_27_video_compressed.mp4 $D/videos/supplement_robosoft_27.mp4
 
 # ---------------------------------------------------------------- the figures exactly as they are in the paper

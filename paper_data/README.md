@@ -27,8 +27,8 @@ it empties the folders and copies everything again.
   (5c is `envs/5c.json` run with `--max-final-angle 15`).
 - Videos: the benchmark ran without rendering, so only seed 0 has a video: `videos/sim_<problem>_s000.mp4`
   (CPU replays of the result, or GPU reruns where the replay missed the goal; a CPU replay that still misses says
-  so in its title). 2b has all 20: `videos/sim_2b_replan_s<seed>.mp4`, each seed re-planned from its own states
-  (`out/paper_videos/record_2b.sh`).
+  so in its title). 2b also has `videos/sim_2b_replan_s016.mp4` and `_s017.mp4`, those seeds re-planned from their own states
+  (`out/paper_videos/record_2b.sh`), used by supplement video 2 and the overview panel. They are not counted in Table I.
 
 ## Overview figure
 
