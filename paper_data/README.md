@@ -8,7 +8,7 @@ it empties the folders and copies everything again.
 
 | folder | contents |
 |---|---|
-| `videos/` | real videos (`real_*.mov`, tracking overlays `real_*_tracked.mp4`), planned solutions (`sim_*.mp4`), the supplement videos (`supplement_*.mp4`) |
+| `videos/` | planned solutions (`sim_*.mp4`) and the supplement planning videos (`supplement_{1..5}.mp4`). The real-life footage (`real_*`, `supplement_val_*`, `supplement_robosoft_27.mp4`) is not in the repo: `collect.sh` still copies it here, and `.gitignore` keeps it out |
 | `images/` | the paper figures as they are in `overleaf/images/` (`.pdf`), the panels / PNGs they were built from, and the puzzle runs' plan drawings |
 | `json/` | per-run planner results, run table, figure data, error summaries, checkpoints, env definitions, video manifest |
 | `npz/` | simulator references (fit / scoring sets) and per-video tracks (`tracks_<video>.npz`) |
@@ -58,7 +58,7 @@ column 13 (`--drop-col 5c:13`); the env as run has it.
   `contact_train*` (29 videos) / `contact_val` (3 held out), `long` (all 10), `long_train` (9) / `long_val` (long_02),
   `puzzle_train` / `puzzle_val` (10 puzzle videos), `demo_5b` (the 3 live 5b pushes, never fit to).
 
-## Real videos
+## Real videos (local only, not in the repo)
 
 `videos/real_<name>.mov` with `npz/tracks_<name>.npz`, every video in `json/video_manifest.json` except the one
 excluded: `brick_*` (15), `vine_block_*` / `block_block_*` / `block_wall_*` (32: 29 train, 3 held out), `puzzle_*` (10),

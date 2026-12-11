@@ -12,3 +12,7 @@ video/simple_contact/
 video/long/
 video/puzzle/
 video/*.mp4
+# real-life footage: kept locally, not in the repo
+paper_data/videos/real_*
+paper_data/videos/supplement_val_*
+paper_data/videos/supplement_robosoft_27.mp4
