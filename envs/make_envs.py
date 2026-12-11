@@ -160,10 +160,6 @@ ENVS.append(env("1c", "b2g_unretractable", "precise block pose: a short push tha
                 (*S1, H1), box_goal(along(S1, H1, 590, lateral=15), 25, angle_deg=H1 + 20, angle_tol_deg=10),
                 boxes=[box(along(S1, H1, 520), H1)],
                 notes="goal: center within 25 mm and heading within 10 deg (mod 90) of the goal pose"))
-ENVS.append(env("1c_c100", "b2g_unretractable", "1c with the launch 100 mm closer to the block",
-                (*along(S1, H1, 100), H1), box_goal(along(S1, H1, 590, lateral=15), 25, angle_deg=H1 + 20, angle_tol_deg=10),
-                boxes=[box(along(S1, H1, 520), H1)],
-                notes="variant of 1c: same block, goal and tolerance; the start moved 100 mm along the launch heading"))
 
 # ---- 2. block to goal, one vine, complex: walls guide the block
 A, B = (430.0, 800.0), (1010.0, 320.0)
@@ -214,16 +210,12 @@ ENVS.append(env("4a", "vine_to_goal", "no blocks: S-shaped path around two inter
                 (280.0, 159.0, 90.0), tip_goal((973, 741), 93),
                 walls=[seg((453, 0), (453, 503)), seg((760, 304), (760, 900))],
                 planner={"max_curvature": 7.0, "max_bodies": 90}))
-ENVS.append(env("4b", "vine_to_goal", "basic push: a block plugs the only gap in a dividing wall",
-                (153.0, 143.0, 60.0), tip_goal((983, 562), 80),
-                walls=[seg((472, 0), (472, 430)), seg((472, 573), (472, 900))],
-                boxes=[box((472, 501), 0)],
-                notes="gap 143 mm; the block leaves 22 mm on each side, too little for the vine"))
-ENVS.append(env("4b_r50", "vine_to_goal", "4b with the block 50 mm to the right, out of the gap on the goal side",
+ENVS.append(env("4b", "vine_to_goal", "basic push: a block covers the only gap in a dividing wall, just past it on the goal side",
                 (153.0, 143.0, 60.0), tip_goal((983, 562), 80),
                 walls=[seg((472, 0), (472, 430)), seg((472, 573), (472, 900))],
                 boxes=[box((522, 501), 0)],
-                notes="variant of 4b: the block sits just past the wall, still covering the gap's far side"))
+                notes="gap 143 mm; the block sits 50 mm right of the wall, still covering the gap's far side "
+                      "(benchmark job name 4b_r50; an earlier 4b had the block centered in the gap)"))
 # 4c: a zig-zag barrier with a gap at each bend, narrower than a block but wider than the vine.
 # Each bend is a 90 deg corner and each block sits flush in the corner beside its gap (turned 45
 # deg). The upper corner opens toward the start: every push the vine can make there drives that

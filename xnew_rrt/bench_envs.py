@@ -16,7 +16,7 @@ import argparse, datetime, json, os, signal, statistics, subprocess, sys, time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CK = "checkpoints/spin8_manual.json"
-RRT_ENVS = ["1a", "1b", "1c", "1c_c100", "2a", "2b", "3a", "3b", "4a", "4b", "4b_r50", "4c", "4d"]
+RRT_ENVS = ["1a", "1b", "1c", "2a", "2b", "3a", "3b", "4a", "4b", "4c", "4d"]
 PUZZLES = {"5a": [], "5b": [], "5c": [], "5d": [], "5c_a15": ["--max-final-angle", "15"]}
 
 

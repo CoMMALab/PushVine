@@ -1,7 +1,7 @@
 {
  "name": "4b",
  "category": "vine_to_goal",
- "description": "basic push: a block plugs the only gap in a dividing wall",
+ "description": "basic push: a block covers the only gap in a dividing wall, just past it on the goal side",
  "board_mm": [
   1200.0,
   900.0
@@ -33,7 +33,7 @@
  "boxes": [
   {
    "center": [
-    472,
+    522,
     501
    ],
    "angle_deg": 0,
@@ -60,5 +60,5 @@
   "radius": 80
  },
  "planner": {},
- "notes": "gap 143 mm; the block leaves 22 mm on each side, too little for the vine"
+ "notes": "gap 143 mm; the block sits 50 mm right of the wall, still covering the gap's far side (benchmark job name 4b_r50; an earlier 4b had the block centered in the gap)"
 }

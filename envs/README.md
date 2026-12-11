@@ -18,8 +18,8 @@ you run them.
 | 4a–4d | `vine_to_goal` | Get the vine's tip to a goal region, with movable blocks in the way. |
 | 5a–5d | block puzzle | Grid puzzles: push a block into a goal cell, from launch points on a ring around the map. 5d has two blocks. |
 
-Variants: `1c_c100` (1c with the launch 100 mm closer to the block) and `4b_r50` (4b with the block 50 mm to the
-right, which is the version used in the paper).
+These are the 15 problems in the paper. In the benchmark logs (`paper_data/`), 4b appears under its job name
+`4b_r50`.
 
 ## File format
 
@@ -56,7 +56,7 @@ The block puzzles add a `grid`. `rows` is an ASCII map: `#` is a wall, `B` is th
 |---|---|
 | `make_envs.py` | Writes 1a–4d from the hand sketches. Walls are given as segments, and boxes are placed along a launch ray or against a wall. |
 | `make_puzzles.py` | Writes the block puzzles 5a–5d from their ASCII grids, and draws them to `vis/`. |
-| `vis/` | A picture of every env (`python xnew_rrt/run_envs.py --draw-only`). The `1c_*_r*_a*.png` files are the robustness sweep of 1c. |
+| `vis/` | A picture of every env (`python xnew_rrt/run_envs.py --draw-only`). |
 | `archive/` | The older `.txt` env format from `master` (`env_maze`, `divider`, ...). `legacy/env_loader.py` reads these, and `xnew_rrt/draw_envs.py` draws them. They are not used by the current planners. |
 
 ```bash
