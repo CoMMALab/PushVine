@@ -30,7 +30,7 @@ EOF
         cp $s/run.log $D/logs/planning_${p}_$n.run.log
         for f in $s/results/*.result.json; do [ -f $f ] && cp $f $D/json/planning_${p}_$n.result.json; done
         for f in $s/images/*.{plan,pushes}.png; do    # the puzzles' high-level plan and pushes
-            [ -f $f ] && cp $f $D/images/planning_${p}_${n}_$(basename $f | cut -d. -f2).png
+            [ -f $f ] && mkdir -p $D/images/planning_$p && cp $f $D/images/planning_$p/${n}_$(basename $f | cut -d. -f2).png
         done
     done
     cp envs/$j.json $D/json/env_$p.json 2>/dev/null || cp envs/$p.json $D/json/env_$p.json

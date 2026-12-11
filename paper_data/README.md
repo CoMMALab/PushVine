@@ -22,7 +22,7 @@ it empties the folders and copies everything again.
   high-level retries); everything else from `bench_overnight` (`spin8_manual`; 4b is job `4b_r50`).
 - `json/planning_<problem>_s<seed>.result.json`, `logs/planning_<problem>_s<seed>.run.log`: each run's result and log.
   RRT results hold the solution's controls (replay with `xnew_rrt/render_result.py`).
-- `images/planning_<5x>_s<seed>_{plan,pushes}.png`: each puzzle run's high-level plan and its pushes.
+- `images/planning_<5x>/s<seed>_{plan,pushes}.png`: each puzzle run's high-level plan and its pushes.
 - `logs/planning_<bench>.bench.log`: the benchmark drivers. `json/env_<problem>.json`: the env definitions as run
   (5c is `envs/5c.json` run with `--max-final-angle 15`).
 - Videos: the benchmark ran without rendering, so only seed 0 has a video: `videos/sim_<problem>_s000.mp4`
