@@ -1,4 +1,4 @@
-# Dynamic-Vine: Planning for Soft Growing Robots that Push Movable Objects
+# Push-Vine: Planning for Soft Growing Robots that Push Movable Objects
 
 Vine robots are inflatable soft robots that grow from the tip and robustly interact with dynamic enviornments. This
 repository extends the ActVine simulator and planner so that the
