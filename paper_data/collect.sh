@@ -27,8 +27,9 @@ for l in open(f):
 EOF
     for s in out/$b/runs/$j/s*; do
         n=$(basename $s)
-        cp $s/run.log $D/logs/planning_${p}_$n.run.log
-        for f in $s/results/*.result.json; do [ -f $f ] && cp $f $D/json/planning_${p}_$n.result.json; done
+        mkdir -p $D/logs/planning_$p $D/json/planning_$p
+        cp $s/run.log $D/logs/planning_$p/$n.run.log
+        for f in $s/results/*.result.json; do [ -f $f ] && cp $f $D/json/planning_$p/$n.result.json; done
         for f in $s/images/*.{plan,pushes}.png; do    # the puzzles' high-level plan and pushes
             [ -f $f ] && mkdir -p $D/images/planning_$p && cp $f $D/images/planning_$p/${n}_$(basename $f | cut -d. -f2).png
         done

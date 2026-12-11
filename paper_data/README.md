@@ -20,7 +20,7 @@ it empties the folders and copies everything again.
 - `json/planning_runs.jsonl`: one line per run, all 300, with `problem` and `bench` added. Problem -> source
   benchmark: 1c, 3a from `bench_rrt_mu03` (checkpoint `wrinkle_mu03`); 5c from `bench_puzzle_retry` (job `5c_a15`,
   high-level retries); everything else from `bench_overnight` (`spin8_manual`; 4b is job `4b_r50`).
-- `json/planning_<problem>_s<seed>.result.json`, `logs/planning_<problem>_s<seed>.run.log`: each run's result and log.
+- `json/planning_<problem>/s<seed>.result.json`, `logs/planning_<problem>/s<seed>.run.log`: each run's result and log.
   RRT results hold the solution's controls (replay with `xnew_rrt/render_result.py`).
 - `images/planning_<5x>/s<seed>_{plan,pushes}.png`: each puzzle run's high-level plan and its pushes.
 - `logs/planning_<bench>.bench.log`: the benchmark drivers. `json/env_<problem>.json`: the env definitions as run
