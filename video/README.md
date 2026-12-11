@@ -71,6 +71,13 @@ python video/synthetic.py check out/video_synth
 
 Then fit a checkpoint to the references; see [../checkpoints/README.md](../checkpoints/README.md).
 
-Before you record, read the "Things to know before recording" list under Video tracking in the top-level
-`README.md`. In short: avoid dead-center pushes, keep the camera still, and keep hands and shadows away
-from the vine.
+## Things to know before recording
+
+- **Avoid dead-center pushes for identification.** A vine pushing straight through a box's center
+  line buckles off one side or the other depending on a millimeter. In the synthetic test, a
+  1 mm calibration offset flipped which way the sim's vine slid, so the error was 110 mm with the
+  true parameters. Launch the vine 20 mm or more off the box's center line.
+- The silhouette cannot separate overlapping parts of the vine, or the vine from its own shadow.
+  For a light vine on a darker table, use `"diff_mode": "brighter"` to drop shadows. Keep hands
+  out of view, or at least away from the vine.
+- Keep the camera still. Calibration and the reference frame are taken once per video.

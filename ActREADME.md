@@ -1,3 +1,5 @@
+> This is the README of the original ActVine release (the `master` branch of [CoMMALab/ActVineSimPy](https://github.com/CoMMALab/ActVineSimPy)). The paths and commands below (`kinodynamic/`, `pbd_vine.py`, `title.gif`, ...) refer to that repository, not this one; the parts still used here are in [`legacy/`](legacy/README.md).
+
 # Contact-Biased Sampling-based Planning as Design for Soft Growing Robots
 
 Yitian Gao<sup>1</sup>\*, Lucas Chen <sup>1</sup>\*, Priyanka Bhovad<sup>2</sup>, Sicheng Wang<sup>2</sup>, Zachary Kingston<sup>1</sup>, and Laura H. Blumenschein<sup>2</sup>
