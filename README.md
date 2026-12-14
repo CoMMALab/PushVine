@@ -76,3 +76,16 @@ Clarabel instead.
 `RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it.`
 This only affects master's pygame renderer (`legacy/render.py`). Reinstall pygame through pip
 (`pip install --force-reinstall pygame`).
+
+## Citation
+```bibtex
+@misc{mctume2026simulationplanningsoftgrowing,
+      title={Simulation and Planning of Soft Growing Robots with Movable Objects}, 
+      author={Derek D. McTume and Yitian Gao and Laura H. Blumenschein and Zachary Kingston},
+      year={2026},
+      eprint={2612.18926},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.18926}, 
+}
+```
